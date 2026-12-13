@@ -1,0 +1,13 @@
+{
+  "name": "power-grid-load-tester",
+  "version": "1.0.0",
+  "title": "Power Grid Load Tester",
+  "author": "Tat-Akat-153",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.0"
+  ],
+  "description": "Adds an industrial Power Grid Load Tester with a continuously adjustable 0 W–1 TW electricity draw. Perfect for testing power plants, substations, accumulator banks and brownout behaviour. No generation, pollution, items, fluids or other outputs; includes logarithmic controls, unit-aware input, presets, copy/paste, blueprints, persistence and animated procedural graphics.",
+  "contact": "GitHub: Tat-Akat-153",
+  "homepage": "https://github.com/Tat-Akat-153/factorio-power-grid-load-tester"
+}

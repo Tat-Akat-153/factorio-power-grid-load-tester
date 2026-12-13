@@ -1,0 +1,18 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-14
+Changes:
+  - Initial Factorio 2.1 release.
+  - Added the Power Grid Load Tester, a 2x2 programmable electricity-only load bank.
+  - Added per-machine demand from 0 W to 1 TW with W/kW/MW/GW/TW input and unit conversion.
+  - Added a logarithmic power slider, eight quick presets, stop and full-load controls.
+  - Added live network capacity, demand and satisfaction readouts.
+  - Added native copy/paste settings, per-entity blueprint tags, ghost/robot construction,
+    clone support and save-game persistence.
+  - Added English and Simplified Chinese localization.
+  - Added original procedural icons, technology artwork, metallic cabinet graphics,
+    eight-frame fan/current animations, glow layers, shadows and wreckage.
+  - Added the Grid load testing technology and a crafting recipe using steel, advanced
+    circuits, copper cable and electric engine units.
+  - Ensured zero generation, zero pollution, no recipe, no fluids and no item output.
+  - Added automated parser, GUI, power, paste, clone, ghost and upper-bound checks.
