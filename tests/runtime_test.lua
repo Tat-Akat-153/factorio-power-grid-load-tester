@@ -102,6 +102,16 @@ function T.start()
     game.speed = 1
     player = game.players[1]
     surface = player.surface
+    if not player.character then
+        local character = surface.create_entity{
+            name = "character",
+            position = {0, 8},
+            force = "player"
+        }
+        if character and character.valid then
+            player.set_controller{type = defines.controllers.character, character = character}
+        end
+    end
     player.teleport({0, 8})
     local permission_group = player.permission_group
     if permission_group then
@@ -123,6 +133,9 @@ function T.start()
     check(power.parse("-3 W") == 0, "negative clamps to zero")
     check(power.format(1.21e9) == "1.21 GW", "format GW: " .. power.format(1.21e9))
     check(power.format(1e12) == "1 TW", "format TW")
+    check(power.format_input(121e6) == "121000000W", "integer watts input preserves zeros")
+    check(power.format_input(123456789.25) == "123456789.25W", "decimal watts input preserves precision")
+    check(power.convert_input(1.21e9, "GW") == "1.21GW", "unit conversion preserves value")
 
     local a = machine(0, 0)
     local b = machine(4, 0)

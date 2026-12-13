@@ -99,10 +99,24 @@ function power.format(watts, precise)
     return text .. " " .. selected.suffix
 end
 
+local function trim_decimal(text)
+    if text:find(".", 1, true) then
+        text = text:gsub("0+$", ""):gsub("%.$", "")
+    end
+    return text
+end
+
 function power.format_input(watts)
     watts = power.clamp(watts) or 0
-    local text = string.format("%.3f", watts):gsub("%.?0+$", "")
-    return text .. "W"
+    local text = string.format("%.3f", watts)
+    return trim_decimal(text) .. "W"
+end
+
+function power.convert_input(watts, unit)
+    local multipliers = {W = 1, kW = 1e3, MW = 1e6, GW = 1e9, TW = 1e12}
+    local divisor = multipliers[unit]
+    if not divisor then return power.format_input(watts) end
+    return trim_decimal(string.format("%.6f", watts / divisor)) .. unit
 end
 
 -- Accepts plain watts, case-insensitive W/kW/MW/GW/TW, and trailing J/s.

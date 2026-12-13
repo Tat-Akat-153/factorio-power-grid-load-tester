@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.1
+Date: 2026-12-14
+Bugfixes:
+  - Fixed input-box formatting removing trailing zeroes from whole-watt values.
+  - Preserved decimal precision when converting an entered value between units.
+  - Synchronized network demand display with the parent electric network.
+
+---------------------------------------------------------------------------------------------------
 Version: 1.0.0
 Date: 2026-12-14
 Changes:

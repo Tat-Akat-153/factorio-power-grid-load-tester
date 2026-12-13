@@ -413,10 +413,7 @@ local function handle_gui_click(event)
         input = frame and find(frame)
         if not input then return end
         local current = power.parse(input.text) or power.get(entity, state.machines)
-        local multipliers = {W = 1, kW = 1e3, MW = 1e6, GW = 1e9, TW = 1e12}
-        local value = current / multipliers[tags.unit]
-        local text = string.format("%.6f", value):gsub("0+$", ""):gsub("%.$", "")
-        input.text = text .. tags.unit
+        input.text = power.convert_input(current, tags.unit)
         input.focus()
     elseif action == "zero" then
         set_for_player(player, entity, 0, true)

@@ -12,7 +12,7 @@ A Factorio **2.1** mod that adds a programmable resistive load for testing elect
 - **Precise input:** `500 W`, `121 MW`, `1.21 GW`, `0.5 TW`, and other decimal/unit combinations; press Enter to apply.
 - **Logarithmic slider:** fine control from 1 W through 1 TW, plus Stop and Full Load.
 - **Eight presets:** 0, 1 MW, 10 MW, 100 MW, 1 GW, 10 GW, 100 GW and 1 TW.
-- **Live information:** current demand, connection state, brownout state, network capacity and satisfaction.
+- **Live information:** current demand, connection state, brownout state, network demand and satisfaction.
 - **Per-machine persistence:** save/load, native entity copy/paste, blueprints, ghosts, robots and cloning.
 - **Multiplayer-aware:** modifications use the player's electric-energy permission.
 - **Original procedural art:** item/technology icons, metallic cabinet, copper busbars, dual fans, animated displays, current pulses, additive glow, shadow and wreckage.
@@ -58,7 +58,7 @@ Mining returns the machine. No productivity modules or recipes are involved.
 
 ### From a release / 从发布包安装
 
-Download `power-grid-load-tester_1.0.0.zip` from [Releases](../../releases) and place it in the Factorio `mods` directory. Do not unzip it.  
+Download `power-grid-load-tester_1.0.1.zip` from [Releases](../../releases) and place it in the Factorio `mods` directory. Do not unzip it.  
 将发布页的 zip 放入 Factorio 的 `mods` 目录，不要解压。
 
 ### From source / 从源码安装
