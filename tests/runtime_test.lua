@@ -113,6 +113,7 @@ function T.start()
         end
     end
     player.teleport({0, 8})
+    player.insert{name = "blueprint", count = 1}
     local permission_group = player.permission_group
     if permission_group then
         log("PERMISSIONS energy=" .. tostring(permission_group.allows_action(defines.input_action.set_entity_energy_property)) ..
