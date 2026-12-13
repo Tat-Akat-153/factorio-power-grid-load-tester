@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.2
+Date: 2026-12-14
+Changes:
+  - Restricted automated-test remote methods to explicit test runs using --test-arg pgl-tests.
+  - Normal gameplay exposes only the documented integration interface.
+
+---------------------------------------------------------------------------------------------------
 Version: 1.0.1
 Date: 2026-12-14
 Bugfixes:

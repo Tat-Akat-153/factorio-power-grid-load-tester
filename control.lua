@@ -475,8 +475,8 @@ script.on_event(defines.events.on_player_changed_surface, function(event)
     end
 end)
 
--- Remote interface for integration and automated tests. Values are watts.
-remote.add_interface("power_grid_load_tester", {
+-- Remote interface for integration. Values are watts.
+local remote_interface = {
     get_power = function(unit_number)
         local entity = game.get_entity_by_unit_number(unit_number)
         return entity and entity.valid and power.get(entity, state.machines) or nil
@@ -490,26 +490,29 @@ remote.add_interface("power_grid_load_tester", {
     end,
     format_power = power.format,
     parse_power = power.parse,
-    max_power = function() return constants.max_w end,
-    _test_click = handle_gui_click,
-    _test_paste = handle_settings_pasted,
-    _test_blueprint = function(record, entities)
+    max_power = function() return constants.max_w end
+}
+
+if script.test_arg == "pgl-tests" then
+    remote_interface._test_click = handle_gui_click
+    remote_interface._test_paste = handle_settings_pasted
+    remote_interface._test_blueprint = function(record, entities)
         return tag_blueprint(record, entities)
-    end,
-    _test_open = function(player_index, entity)
+    end
+    remote_interface._test_open = function(player_index, entity)
         local player = game.players[player_index]
         gui.ensure_relative(player, entity, state.machines)
         gui.open(player, entity, state.machines)
-    end,
-    _test_value_changed = function(event)
+    end
+    remote_interface._test_value_changed = function(event)
         local element = event.element
         if element and element.valid and element.name == gui.NAME.slider then
             local player = game.players[event.player_index]
             local entity = gui.opened_entity(player)
             if entity then set_for_player(player, entity, power.from_slider(element.slider_value), true) end
         end
-    end,
-    _test_confirmed = function(event)
+    end
+    remote_interface._test_confirmed = function(event)
         local element = event.element
         if element and element.valid and element.name == gui.NAME.power_input then
             local player = game.players[event.player_index]
@@ -520,5 +523,7 @@ remote.add_interface("power_grid_load_tester", {
             end
         end
     end
-})
+end
+
+remote.add_interface("power_grid_load_tester", remote_interface)
 
