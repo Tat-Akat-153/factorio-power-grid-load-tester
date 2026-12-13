@@ -116,7 +116,9 @@ function power.convert_input(watts, unit)
     local multipliers = {W = 1, kW = 1e3, MW = 1e6, GW = 1e9, TW = 1e12}
     local divisor = multipliers[unit]
     if not divisor then return power.format_input(watts) end
-    return trim_decimal(string.format("%.6f", watts / divisor)) .. unit
+    -- Fifteen fractional digits preserve the full 0.001 W input resolution
+    -- when converting even the smallest value to TW (1e-15 TW).
+    return trim_decimal(string.format("%.15f", watts / divisor)) .. unit
 end
 
 -- Accepts plain watts, case-insensitive W/kW/MW/GW/TW, and trailing J/s.

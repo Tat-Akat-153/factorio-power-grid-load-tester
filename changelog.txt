@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.3
+Date: 2026-12-14
+Bugfixes:
+  - Preserved small power values during conversion to large units, including 1 W to TW.
+  - Added round-trip parsing checks for unit conversion at the minimum input resolution.
+
+---------------------------------------------------------------------------------------------------
 Version: 1.0.2
 Date: 2026-12-14
 Changes:

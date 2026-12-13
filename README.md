@@ -58,7 +58,7 @@ Mining returns the machine. No productivity modules or recipes are involved.
 
 ### From a release / 从发布包安装
 
-Download `power-grid-load-tester_1.0.2.zip` from [Releases](../../releases) and place it in the Factorio `mods` directory. Do not unzip it.  
+Download `power-grid-load-tester_1.0.3.zip` from [Releases](../../releases) and place it in the Factorio `mods` directory. Do not unzip it.  
 将发布页的 zip 放入 Factorio 的 `mods` 目录，不要解压。
 
 ### From source / 从源码安装
